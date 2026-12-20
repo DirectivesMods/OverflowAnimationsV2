@@ -76,7 +76,7 @@ public abstract class MixinItemInHandRenderer_Swing {
         return OverflowAnimations.isEnabled() && LegacyFirstPerson.items().punchingDuringUsage.isOld() ? this.minecraft.player.getAttackAnimationProgress(tickDelta) : swingProgress;
     }
 
-    @ModifyExpressionValue(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;getItemUseTimer()I"))
+    @ModifyExpressionValue(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/AbstractClientPlayer;getItemUseTimer()I"))
     private int overflowanimations$itemUsageVisualInGUI(final int original) {
         return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixItemUsageVisualInGUI && this.minecraft.screen != null ? 0 : original;
     }

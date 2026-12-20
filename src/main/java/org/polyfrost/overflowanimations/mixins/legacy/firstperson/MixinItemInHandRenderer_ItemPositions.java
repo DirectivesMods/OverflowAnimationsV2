@@ -123,7 +123,7 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
         GlStateManager.multMatrix(overflowanimations$MATRIX_BUFFER);
     }
 
-    @Inject(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;renderHand(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;FF)V"))
+    @Inject(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;renderHand(Lnet/minecraft/client/player/AbstractClientPlayer;FF)V"))
     private void overflowanimations$scaleHand(final float tickDelta, final CallbackInfo ci) {
         final ItemsConfigCategory items = LegacyFirstPerson.items();
         if (!OverflowAnimations.isEnabled() || !items.scaleHandWithItem) {
@@ -246,7 +246,7 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
     @Inject(
             method = "renderInFirstPerson",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;applyFirstPersonTransform(FF)V", ordinal = 0, shift = At.Shift.AFTER),
-            slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;applyConsuming(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;F)V"))
+            slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;applyConsuming(Lnet/minecraft/client/player/AbstractClientPlayer;F)V"))
     )
     private void overflowanimations$consumeScale(final float tickDelta, final CallbackInfo ci) {
         if (!OverflowAnimations.isEnabled()) {
@@ -259,7 +259,7 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
     @ModifyArg(
             method = "renderInFirstPerson",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;applyFirstPersonTransform(FF)V", ordinal = 1),
-            slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;applyConsuming(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;F)V")),
+            slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;applyConsuming(Lnet/minecraft/client/player/AbstractClientPlayer;F)V")),
             index = 0
     )
     private float overflowanimations$lunarBlockHitEquip(final float equipProgress) {
