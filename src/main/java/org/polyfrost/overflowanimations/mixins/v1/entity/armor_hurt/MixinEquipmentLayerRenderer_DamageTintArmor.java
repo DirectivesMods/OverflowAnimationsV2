@@ -131,12 +131,12 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     //? if <26.3 {
     /*@WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorEntityGlint()Lnet/minecraft/client/renderer/rendertype/RenderType;"))
     *///?}
-       //? if <26.3 {
-       /*private <S> RenderType overflowanimations$useOverlayArmorGlint(final Operation<RenderType> original, final EquipmentClientInfo.LayerType layerType, final ResourceKey<EquipmentAsset> assetId, final Model<? super S> model, final S state) {
-       *///?}
-       //? if <26.3 {
-       /*if (this.overflowanimations$isArmorHurt(state) && OverflowAnimationsConfig.instance().other.glintAffectsArmorTint && !Minecraft.getInstance().options.improvedTransparency().get()) {
-       *///?}
+    //? if <26.3 {
+    /*private <S> RenderType overflowanimations$useOverlayArmorGlint(final Operation<RenderType> original, final EquipmentClientInfo.LayerType layerType, final ResourceKey<EquipmentAsset> assetId, final Model<? super S> model, final S state) {
+    *///?}
+    //? if <26.3 {
+    /*if (this.overflowanimations$isArmorHurt(state) && OverflowAnimationsConfig.instance().other.glintAffectsArmorTint && !Minecraft.getInstance().options.improvedTransparency().get()) {
+    *///?}
     //? if <26.3 {
     /*return OverflowAnimationsRenderTypes.ARMOR_GLINT;
     *///?} else {
