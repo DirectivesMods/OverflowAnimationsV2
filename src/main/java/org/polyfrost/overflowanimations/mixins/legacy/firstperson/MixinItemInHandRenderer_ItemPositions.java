@@ -43,6 +43,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.item.SwordItem;
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
 import org.polyfrost.overflowanimations.legacy.firstperson.LegacyFirstPerson;
@@ -71,7 +72,7 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
     private static final FloatBuffer overflowanimations$MATRIX_BUFFER = BufferUtils.createFloatBuffer(16);
 
     @Shadow
-    private ItemStack itemInHand;
+    private @Nullable ItemStack itemInHand;
 
     @Shadow
     @Final
@@ -101,13 +102,14 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
     @Inject(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;pushMatrix()V", shift = At.Shift.AFTER))
     private void overflowanimations$scaleAnimationsWithItem(final float tickDelta, final CallbackInfo ci) {
         final ItemsConfigCategory items = LegacyFirstPerson.items();
-        if (!items.scaleAnimationsWithItem || !this.overflowanimations$customizesItem() || this.itemInHand.getItem() == Items.FILLED_MAP) {
+        final ItemStack item = this.itemInHand;
+        if (item == null || !items.scaleAnimationsWithItem || !this.overflowanimations$customizesItem() || item.getItem() == Items.FILLED_MAP) {
             return;
         }
         GlStateManager.pushMatrix();
         GlStateManager.loadIdentity();
         if (items.lunarItemPositions) {
-            this.overflowanimations$applyLunarItemPosition();
+            overflowanimations$applyLunarItemPosition(item);
         }
         GlStateManager.translatef(0.56F, -0.52F, -0.71999997F);
         GlStateManager.rotatef(45.0F, 0.0F, 1.0F, 0.0F);
@@ -155,13 +157,13 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
     @Inject(method = "applyFirstPersonTransform", at = @At("HEAD"))
     private void overflowanimations$lunarItemPositions(final float equipProgress, final float swingProgress, final CallbackInfo ci) {
         if (OverflowAnimations.isEnabled() && LegacyFirstPerson.items().lunarItemPositions && this.itemInHand != null) {
-            this.overflowanimations$applyLunarItemPosition();
+            overflowanimations$applyLunarItemPosition(this.itemInHand);
         }
     }
 
     @Unique
-    private void overflowanimations$applyLunarItemPosition() {
-        final Item item = this.itemInHand.getItem();
+    private static void overflowanimations$applyLunarItemPosition(final ItemStack stack) {
+        final Item item = stack.getItem();
         if (item instanceof SwordItem) {
             GlStateManager.translatef(0.0F, 0.0F, -0.02F);
             GlStateManager.rotatef(1.0F, 0.0F, 0.0F, -0.1F);

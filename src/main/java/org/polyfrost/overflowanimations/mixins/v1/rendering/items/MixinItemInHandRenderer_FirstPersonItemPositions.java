@@ -664,7 +664,7 @@ private void overflowanimations$updateFakeItem(final CallbackInfo ci) {
     final LocalPlayer player = this.minecraft.player;
     if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.equipAnimationVersion != EquipAnimationVersionSetting.VANILLA && OverflowAnimationsConfig.instance().items.equipAnimationVersion != EquipAnimationVersionSetting.DISABLED && player != null && this.mainHandHeight < 0.1F) {
         this.overflowanimations$mainHandItem = this.mainHandItem.copy();
-        this.overflowanimations$currentSlot = this.minecraft.player.getInventory().getSelectedSlot();
+        this.overflowanimations$currentSlot = player.getInventory().getSelectedSlot();
     }
 }
 }

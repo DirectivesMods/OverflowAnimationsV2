@@ -36,6 +36,7 @@ import net.minecraft.client.render.ItemInHandRenderer;
 import net.minecraft.client.render.entity.ItemRenderer;
 import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
@@ -59,7 +60,7 @@ public abstract class MixinItemInHandRenderer_Swing {
     private Minecraft minecraft;
 
     @Shadow
-    private ItemStack itemInHand;
+    private @Nullable ItemStack itemInHand;
 
     @Shadow
     @Final
