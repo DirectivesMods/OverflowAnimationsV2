@@ -42,6 +42,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 *///?} else {
 import net.minecraft.client.renderer.texture.UvMapping;
 //?}
+import org.polyfrost.lint.annotations.AllowInjector;
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.ArmorGlint;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -68,23 +69,25 @@ public abstract class MixinEquipmentLayerRenderer_ArmorGlint {
     }
 
     //? if <26.3 {
-    /*@WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V", ordinal = 0))
+    /*@AllowInjector.OriginalCall(reason = "Mods that hide the layer by wrapping this call have to catch the extra pass too")
+    @WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V", ordinal = 0))
     private <S> void overflowanimations$submitGlint(final OrderedSubmitNodeCollector instance, final Model<? super S> model, final S state, final PoseStack poseStack, final RenderType renderType, final int lightCoords, final int overlayCoords, final int color, final TextureAtlasSprite sprite, final int outlineColor, final ModelFeatureRenderer.CrumblingOverlay crumblingOverlay, final Operation<Void> original) {
         original.call(instance, model, state, poseStack, renderType, lightCoords, overlayCoords, color, sprite, outlineColor, crumblingOverlay);
         final int glintOverlay = ArmorGlint.tintsWithArmor() ? overlayCoords : OverlayTexture.NO_OVERLAY;
         for (final RenderType glint : this.overflowanimations$glint) {
-            instance.submitModel(model, state, poseStack, glint, lightCoords, glintOverlay, color, null, outlineColor, null);
+            original.call(instance, model, state, poseStack, glint, lightCoords, glintOverlay, color, null, outlineColor, null);
         }
 
         this.overflowanimations$glint = List.of();
     }
     *///?} else {
+    @AllowInjector.OriginalCall(reason = "Mods that hide the layer by wrapping this call have to catch the extra pass too")
     @WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/UvMapping;I)V", ordinal = 0))
     private <S> void overflowanimations$submitGlint(final OrderedSubmitNodeCollector instance, final Model<? super S> model, final S state, final PoseStack poseStack, final RenderType renderType, final int lightCoords, final int overlayCoords, final int color, final UvMapping uvMapping, final int outlineColor, final Operation<Void> original) {
         original.call(instance, model, state, poseStack, renderType, lightCoords, overlayCoords, color, uvMapping, outlineColor);
         final int glintOverlay = ArmorGlint.tintsWithArmor() ? overlayCoords : OverlayTexture.NO_OVERLAY;
         for (final RenderType glint : this.overflowanimations$glint) {
-            instance.submitModel(model, state, poseStack, glint, lightCoords, glintOverlay, color, null, 0);
+            original.call(instance, model, state, poseStack, glint, lightCoords, glintOverlay, color, null, 0);
         }
 
         this.overflowanimations$glint = List.of();
